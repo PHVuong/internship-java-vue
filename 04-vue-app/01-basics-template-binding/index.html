@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue 3 - Basics, Template & Binding</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app" style="max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif;">
+        <h2>{{ title }}</h2>
+
+        <!-- Two-way binding với v-model -->
+        <label>
+            Tên sản phẩm demo:
+            <input type="text" v-model="productName" placeholder="Nhập tên sản phẩm..." />
+        </label>
+
+        <!-- Interpolation & Event binding (@click) -->
+        <p style="margin-top: 12px;">
+            Giá trị hiện tại: <strong>{{ productName || "(Chưa nhập)" }}</strong>
+        </p>
+        <p>Số lần bấm tăng đếm: <strong>{{ count }}</strong></p>
+
+        <button @click="count++">Tăng số lần bấm</button>
+        <button @click="resetDemo" style="margin-left: 8px;">Reset</button>
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+
+        createApp({
+            setup() {
+                const title = ref("Làm quen Vue 3 (Composition API)");
+                const productName = ref("Tai nghe Bluetooth");
+                const count = ref(0);
+
+                function resetDemo() {
+                    productName.value = "";
+                    count.value = 0;
+                }
+
+                return {
+                    title,
+                    productName,
+                    count,
+                    resetDemo,
+                };
+            },
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

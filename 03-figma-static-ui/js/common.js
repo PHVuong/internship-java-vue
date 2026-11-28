@@ -28,4 +28,14 @@ const CommonUI = {
             activeBtn.classList.add("is-active");
         }
     },
+
+    filterTable(inputElement, tbodyId) {
+        const keyword = (inputElement.value || "").trim().toLowerCase();
+        const rows = document.querySelectorAll(`#${tbodyId} tr`);
+
+        rows.forEach((row) => {
+            const rowText = row.textContent.toLowerCase();
+            row.classList.toggle("is-hidden", !rowText.includes(keyword));
+        });
+    },
 };

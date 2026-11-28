@@ -60,6 +60,9 @@
 
                 <section class="card is-hidden" data-section="products">
                     <h2>Danh sách Sản phẩm</h2>
+                    <input type="text" id="product-search" placeholder="Tìm theo tên sản phẩm hoặc danh mục..."
+                        oninput="CommonUI.filterTable(this, 'product-tbody')"
+                        style="margin: 10px 0; padding: 8px 12px; width: 100%; max-width: 360px; border: 1px solid var(--border); border-radius: 6px;" />
                     <table class="table">
                         <thead>
                             <tr>
@@ -69,12 +72,18 @@
                                 <th>Đơn giá</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="product-tbody">
                             <tr>
                                 <td>1</td>
                                 <td>Tai nghe Bluetooth</td>
                                 <td>Thiết bị âm thanh</td>
                                 <td id="sample-product-price"></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Bàn phím cơ</td>
+                                <td>Phụ kiện máy tính</td>
+                                <td id="sample-product-price-2"></td>
                             </tr>
                         </tbody>
                     </table>
@@ -106,6 +115,7 @@
     <script src="js/common.js"></script>
     <script>
         document.getElementById("sample-product-price").textContent = CommonUI.formatVND(850000);
+        document.getElementById("sample-product-price-2").textContent = CommonUI.formatVND(1250000);
         document.getElementById("sample-order-total").textContent = CommonUI.formatVND(1700000);
     </script>
 </body>
