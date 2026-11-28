@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Store Management - Static UI</title>
+    <link rel="stylesheet" href="css/base.css" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar__title">Store Static UI</div>
+            <ul class="nav-list">
+                <li>
+                    <button class="nav-btn is-active" onclick="CommonUI.switchSection('categories', this)">
+                        Danh mục (Categories)
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-btn" onclick="CommonUI.switchSection('products', this)">
+                        Sản phẩm (Products)
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-btn" onclick="CommonUI.switchSection('orders', this)">
+                        Đơn hàng (Orders)
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <strong>Giao diện tĩnh chuẩn bị cho Vue.js</strong>
+                <button class="btn btn-primary" onclick="CommonUI.showToast('JS chung hoạt động tốt!')">
+                    Kiểm tra Toast
+                </button>
+            </header>
+
+            <main class="content">
+                <section class="card" data-section="categories">
+                    <h2>Danh sách Danh mục</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên danh mục</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Thiết bị âm thanh</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="card is-hidden" data-section="products">
+                    <h2>Danh sách Sản phẩm</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Đơn giá</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Tai nghe Bluetooth</td>
+                                <td>Thiết bị âm thanh</td>
+                                <td id="sample-product-price"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="card is-hidden" data-section="orders">
+                    <h2>Danh sách Đơn hàng</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Tổng tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#1</td>
+                                <td>Nguyen Van A</td>
+                                <td id="sample-order-total"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script>
+        document.getElementById("sample-product-price").textContent = CommonUI.formatVND(850000);
+        document.getElementById("sample-order-total").textContent = CommonUI.formatVND(1700000);
+    </script>
+</body>
+
+</html>

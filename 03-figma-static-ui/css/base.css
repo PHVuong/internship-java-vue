@@ -1,0 +1,142 @@
+:root {
+    /* Chọn phần tử gốc HTML để khai báo các biến CSS dùng chung toàn trang */
+    --bg-page: #f4f6fb;
+    /* Biến màu nền xám nhạt cho toàn bộ trang */
+    --bg-surface: #ffffff;
+    /* Biến màu nền trắng cho các khối nổi như sidebar, topbar, card */
+    --text-main: #111827;
+    /* Biến màu chữ chính (đen xám đậm dễ đọc) */
+    --text-muted: #6b7280;
+    /* Biến màu chữ phụ / mô tả mờ */
+    --primary: #2563eb;
+    /* Biến màu chủ đạo (xanh dương) cho nút chính và trạng thái chọn */
+    --primary-hover: #1d4ed8;
+    /* Biến màu xanh đậm hơn khi di chuột (hover) vào nút chính */
+    --border: #e5e7eb;
+    /* Biến màu đường viền mảnh phân tách các khối */
+    --radius: 10px;
+    /* Biến độ bo góc chuẩn cho các khung giao diện */
+}
+
+/* Kết thúc khối khai báo biến CSS */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+.layout {
+    /* Khung bố cục tổng thể chia trang thành menu trái và nội dung phải */
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 230px;
+    background-color: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 14px;
+}
+
+.sidebar__title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.is-active {
+    background-color: #eff6ff;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content {
+    padding: 24px;
+}
+
+.card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.table th,
+.table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 14px;
+}
+
+.is-hidden {
+    display: none;
+}
