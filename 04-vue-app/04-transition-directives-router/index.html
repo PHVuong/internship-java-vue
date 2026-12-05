@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
+    <title>Document</title>
+    <style>
+        .fade-enter-active,
+        .fade-leave-active {
+            transition: opacity 0.25s ease;
+        }
+
+        .fade-enter-from,
+        .fade-leave-to {
+            opacity: 0;
+        }
+
+        .router-link-active {
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <nav style="margin-top: 16px; display: flex; gap: 8px;">
+            <router-link to="/products">Sản phẩm</router-link>
+            <router-link to="/orders">Đơn hàng</router-link>
+        </nav>
+        <router-view></router-view>
+        <button type="button" @click="showNote = !showNote">Bật/tắt ghi chú</button>
+        <Transition name="fade">
+            <p v-if="showNote">Ghi chú xuất hiện và biến mất mượt mà nhờ Transition.</p>
+        </Transition>
+        <input type="text" v-model="searchText" v-focus placeholder="Tự động focus khi mở trang..." />
+    </div>
+
+    <script>
+        const { createApp, ref } = Vue;
+        const { createRouter, createWebHashHistory } = VueRouter;
+
+        const ProductsView = {
+            template: `<div><h3>Trang Sản phẩm</h3><p>Danh sách sản phẩm mẫu.</p></div>`,
+        };
+
+        const OrdersView = {
+            template: `<div><h3>Trang Đơn hàng</h3><p>Danh sách đơn hàng mẫu.</p></div>`,
+        };
+
+        const router = createRouter({
+            history: createWebHashHistory(),
+            routes: [
+                { path: "/", redirect: "/products" },
+                { path: "/products", component: ProductsView },
+                { path: "/orders", component: OrdersView },
+            ],
+        });
+
+        const app = createApp({
+            setup() {
+                const showNote = ref(false);
+                const searchText = ref("");
+
+                return {
+                    showNote,
+                    searchText,
+                };
+            },
+        });
+
+        app.directive("focus", {
+            mounted(el) {
+                el.focus();
+            },
+        });
+
+        app.use(router);
+        app.mount("#app");
+    </script>
+</body>
+
+</html>

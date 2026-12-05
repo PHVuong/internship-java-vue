@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 720px;
+            margin: 36px auto;
+            color: #111827;
+        }
+
+        input {
+            padding: 8px 12px;
+            width: 100%;
+            max-width: 340px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .nav-btn {
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background-color: #f9fafb;
+            cursor: pointer;
+        }
+
+        .nav-btn.is-active {
+            background-color: #e5e7eb;
+            border-color: #c0c0c0;
+        }
+
+        .muted {
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app" style="max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif;">
+        <h2>Rendering, Computed & Watch</h2>
+        <input type="text" v-model="keyword" placeholder="Nhập tên hoặc danh mục..." />
+        <p class="muted">{{ searchNote }}</p>
+        <div style="margin-bottom: 12px;">
+            <button class="nav-btn" @click="activeTab = 'products'"
+                :class="{ 'is-active': activeTab === 'products' }">Products</button>
+            <button class="nav-btn" @click="activeTab = 'categories'"
+                :class="{ 'is-active': activeTab === 'categories' }" style="margin-left: 8px;">Categories</button>
+            <button class="nav-btn" @click="activeTab = 'orders'" :class="{ 'is-active': activeTab === 'orders' }"
+                style="margin-left: 8px;">Orders</button>
+        </div>
+
+        <section v-if="activeTab === 'products'">
+            <table v-if="filteredProducts.length> 0">
+                <thead>
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th>Danh mục</th>
+                        <th>Số lượng</th>
+                        <th>Đơn giá</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="product in filteredProducts" :key="product.id">
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.category }}</td>
+                        <td>{{ product.quantity }}</td>
+                        <td>{{ formatVND(product.price) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p v-else class="muted">Không tìm thấy sản phẩm phù hợp.</p>
+            <p>Tổng giá trị: {{ formatVND(totalValue) }}</p>
+        </section>
+
+        <section v-else-if="activeTab === 'categories'">
+            <div>
+                <p>Danh sách danh mục...</p>
+            </div>
+        </section>
+        <section v-else-if="activeTab === 'orders'">
+            <div>
+                <p>Danh sách đơn hàng...</p>
+            </div>
+        </section>
+
+
+    </div>
+</body>
+
+<script>
+    const { createApp, ref, computed, watch } = Vue;
+    createApp({
+        setup() {
+            const activeTab = ref("products"); // 
+            const products = ref([
+                { id: 1, name: "Tai nghe Bluetooth", category: "Thiết bị âm thanh", price: 850000, quantity: 10 },
+                { id: 2, name: "Bàn phím cơ", category: "Phụ kiện máy tính", price: 1250000, quantity: 5 },
+                { id: 3, name: "Chuột không dây", category: "Phụ kiện máy tính", price: 450000, quantity: 12 },
+            ]);
+            const keyword = ref("");
+
+            const filteredProducts = computed(() => {
+                const q = keyword.value.trim().toLowerCase();
+                if (!q) {
+                    return products.value;
+                }
+                return products.value.filter((item) => {
+                    const matchName = item.name.toLowerCase().includes(q);
+                    const matchCategory = item.category.toLowerCase().includes(q);
+                    return matchName || matchCategory;
+                });
+            });
+            const totalValue = computed(() => {
+                return filteredProducts.value.reduce((sum, item) => {
+                    return sum + item.price * item.quantity;
+                }, 0);
+            });
+            const searchNote = ref("Đang hiển thị toàn bộ danh sách.");
+
+            watch(keyword, (newValue) => {
+                const clean = newValue.trim();
+                if (!clean) {
+                    searchNote.value = "Đang hiển thị toàn bộ danh sách.";
+                } else {
+                    searchNote.value = `Bạn đang lọc với từ khóa: "${clean}"`;
+                }
+            });
+            function formatVND(amount) {
+                return new Intl.NumberFormat("vi-VN", {
+                    style: "currency",
+                    currency: "VND",
+                }).format(Number(amount) || 0);
+            };
+            return {
+                activeTab,
+                products,
+                keyword,
+                filteredProducts,
+                totalValue,
+                searchNote,
+                formatVND
+            };
+        }
+    }).mount("#app");
+</script>
+
+</html>

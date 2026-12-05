@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lọc đơn hàng - Vue 3</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 720px;
+            margin: 36px auto;
+            color: #111827;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            background-color: #f9fafb;
+            cursor: pointer;
+        }
+
+        button.is-active {
+            background-color: #e5e7eb;
+            border-color: #c0c0c0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 10px 12px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Danh sách đơn hàng</h2>
+
+        <div>
+            <button v-for="st in ['ALL', 'PENDING', 'PAID', 'CANCELLED']" :key="st" @click="statusFilter = st"
+                :class="{ 'is-active': statusFilter === st }">
+                {{ st }}
+            </button>
+        </div>
+
+        <p>{{ filterLog }}</p>
+
+        <table v-if="filteredOrders.length > 0">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Trạng thái</th>
+                    <th>Số tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr v-for="order in filteredOrders" :key="order.id">
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.customer }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>{{ formatVND(order.total) }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p v-else>Không có đơn nào thuộc trạng thái {{ statusFilter }}.</p>
+
+        <p>
+            <strong>Doanh thu đơn PAID (đang hiển thị):</strong>
+            {{ formatVND(paidRevenue) }}
+        </p>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, watch } = Vue;
+
+        createApp({
+            setup() {
+                const statusFilter = ref("ALL");
+
+                const orders = ref([
+                    { id: 101, customer: "Nguyễn Văn A", status: "PAID", total: 1700000 },
+                    { id: 102, customer: "Trần Thị B", status: "PENDING", total: 850000 },
+                    { id: 103, customer: "Lê Minh C", status: "PAID", total: 2450000 },
+                    { id: 104, customer: "Phạm Thu D", status: "CANCELLED", total: 450000 },
+                ]);
+
+                const filteredOrders = computed(() => {
+                    if (statusFilter.value === "ALL") {
+                        return orders.value;
+                    }
+                    return orders.value.filter(order => order.status === statusFilter.value);
+                });
+                const paidRevenue = computed(() => {
+                    return filteredOrders.value
+                        .filter((order) => order.status === "PAID")
+                        .reduce((sum, order) => sum + order.total, 0);
+                });
+                const filterLog = ref("Đang xem trạng thái: ALL");
+
+                watch(statusFilter, (newStatus, oldStatus) => {
+                    filterLog.value = `Chuyển trạng thái từ ${oldStatus} sang ${newStatus}`;
+                });
+
+                function formatVND(amount) {
+                    return new Intl.NumberFormat("vi-VN", {
+                        style: "currency",
+                        currency: "VND",
+                    }).format(Number(amount) || 0);
+                }
+                return {
+                    statusFilter,
+                    orders,
+                    filteredOrders,
+                    paidRevenue,
+                    filterLog,
+                    formatVND,
+                };
+            },
+        }).mount("#app");
+    </script>
+</body>
+
+</html>

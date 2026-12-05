@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue 3 - Mixins & Render Functions</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 720px;
+            margin: 36px auto;
+            color: #111827;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f9fafb;
+        }
+
+        .banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            border-radius: 8px;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .hint {
+            margin-top: 12px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Mixins &amp; Render Functions</h2>
+        <button type="button" @click="count++">Tăng count ({{ count }})</button>
+        <counter-banner :count="count"></counter-banner>
+        <p class="hint">Mở DevTools Console (F12) để xem log từ LoggerMixin.</p>
+    </div>
+
+    <script>
+        const { createApp, ref, h } = Vue;
+
+        // 1. Mixin cơ bản
+        const LoggerMixin = {
+            mounted() {
+                console.log("[LoggerMixin] Component đã mount thành công.");
+            },
+        };
+
+        // 2. Component con viết bằng Render Function h(...)
+        const CounterBanner = {
+            props: {
+                count: {
+                    type: Number,
+                    required: true,
+                },
+            },
+            setup(props) {
+                return () =>
+                    h("div", { class: "banner" }, [
+                        h("span", null, `Giá trị hiện tại từ Render Function: ${props.count}`),
+                        h(
+                            "span",
+                            { class: "badge" },
+                            props.count >= 5 ? "Đã đạt mốc >= 5" : "Đang đếm"
+                        ),
+                    ]);
+            },
+        };
+
+        // 3. Component cha (Root App)
+        createApp({
+            mixins: [LoggerMixin],
+            components: { CounterBanner },
+            setup() {
+                const count = ref(0);
+                return { count };
+            },
+        }).mount("#app");
+    </script>
+</body>
+
+</html>
