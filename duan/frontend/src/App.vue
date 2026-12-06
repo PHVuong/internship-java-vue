@@ -6,19 +6,30 @@ import StatusList from './components/StatusList.vue'
 </script>
 
 <template>
-  <main class="taskhub">
+  <main :class="['taskhub', isAuthenticated ? 'taskhub--app' : 'taskhub--auth']">
     <header class="taskhub-header">
-      <h1>TaskHub</h1>
+      <div class="taskhub-brand">
+        <div class="taskhub-logo" aria-hidden="true">TH</div>
+        <div>
+          <h1>TaskHub</h1>
+          <p class="taskhub-subtitle">Không gian quản lý dự án &amp; công việc đầy cảm hứng</p>
+        </div>
+      </div>
 
-      <button v-if="isAuthenticated" type="button" @click="logout">
+      <button
+        v-if="isAuthenticated"
+        type="button"
+        class="btn-logout"
+        @click="logout"
+      >
         Đăng xuất
       </button>
     </header>
 
-    <template v-if="isAuthenticated">
+    <div v-if="isAuthenticated" class="taskhub-workspace">
       <ProjectList />
       <StatusList />
-    </template>
+    </div>
 
     <AuthForm v-else />
   </main>

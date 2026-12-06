@@ -88,50 +88,89 @@ onMounted(() => run(async () => {
 </script>
 
 <template>
-  <section>
-    <h2>Dự án</h2>
+  <section class="card card--projects">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="section-dot" aria-hidden="true"></span>
+        Dự án
+      </h2>
+      <span class="count-pill">{{ projects.length }} dự án</span>
+    </div>
 
-    <form @submit.prevent="saveProject">
-      <label for="project-name">Tên dự án</label>
-      <input
-        id="project-name"
-        v-model="name"
-        maxlength="100"
-        :disabled="busy"
-        required
-      />
+    <form class="project-form" @submit.prevent="saveProject">
+      <div class="field">
+        <label class="form-label" for="project-name">Tên dự án</label>
+        <input
+          id="project-name"
+          v-model="name"
+          maxlength="100"
+          placeholder="Ví dụ: Ra mắt sản phẩm mới..."
+          :disabled="busy"
+          required
+        />
+      </div>
 
-      <button type="submit" :disabled="busy">
-        {{ editingId ? 'Lưu thay đổi' : 'Thêm dự án' }}
-      </button>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" :disabled="busy">
+          {{ editingId ? 'Lưu thay đổi' : 'Thêm dự án' }}
+        </button>
 
-      <button v-if="editingId" type="button" :disabled="busy" @click="resetForm">
-        Hủy sửa
-      </button>
+        <button
+          v-if="editingId"
+          type="button"
+          class="btn btn-ghost"
+          :disabled="busy"
+          @click="resetForm"
+        >
+          Hủy sửa
+        </button>
+      </div>
     </form>
 
     <p v-if="error" class="error" role="alert">{{ error }}</p>
-    <p v-if="!busy && !error && projects.length === 0">Bạn chưa có dự án nào.</p>
+    <p v-if="!busy && !error && projects.length === 0" class="empty-state">
+      Bạn chưa có dự án nào. Hãy tạo dự án đầu tiên ở phía trên!
+    </p>
 
-    <ul v-if="projects.length">
-      <li v-for="project in projects" :key="project.id">
-        {{ project.name }}
+    <ul v-if="projects.length" class="project-list">
+      <li
+        v-for="project in projects"
+        :key="project.id"
+        :class="['project-item', { 'project-item--selected': selectedId === project.id }]"
+      >
+        <div class="project-info">
+          <span class="project-swatch" aria-hidden="true"></span>
+          <span class="project-name">{{ project.name }}</span>
+        </div>
 
-        <button
-          type="button"
-          :aria-pressed="selectedId === project.id"
-          :disabled="busy"
-          @click="selectedId = project.id"
-        >
-          Mở công việc
-        </button>
+        <div class="item-actions">
+          <button
+            type="button"
+            class="btn btn-open"
+            :aria-pressed="selectedId === project.id"
+            :disabled="busy"
+            @click="selectedId = project.id"
+          >
+            Mở công việc
+          </button>
 
-        <button type="button" :disabled="busy" @click="startEdit(project)">
-          Sửa
-        </button>
-        <button type="button" :disabled="busy" @click="deleteProject(project)">
-          Xóa
-        </button>
+          <button
+            type="button"
+            class="btn btn-edit"
+            :disabled="busy"
+            @click="startEdit(project)"
+          >
+            Sửa
+          </button>
+          <button
+            type="button"
+            class="btn btn-danger"
+            :disabled="busy"
+            @click="deleteProject(project)"
+          >
+            Xóa
+          </button>
+        </div>
       </li>
     </ul>
 

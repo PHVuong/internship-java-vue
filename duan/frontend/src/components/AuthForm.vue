@@ -45,30 +45,59 @@ async function submit() {
 </script>
 
 <template>
-  <form class="auth-form" @submit.prevent="submit">
-    <h2>{{ registering ? 'Tạo tài khoản' : 'Đăng nhập' }}</h2>
+  <section class="card card--auth">
+    <form class="auth-form" @submit.prevent="submit">
+      <div class="auth-heading">
+        <h2>{{ registering ? 'Tạo tài khoản' : 'Đăng nhập' }}</h2>
+        <p>
+          {{
+            registering
+              ? 'Bắt đầu tổ chức dự án và công việc của bạn ngay hôm nay.'
+              : 'Chào mừng trở lại! Đăng nhập để tiếp tục công việc.'
+          }}
+        </p>
+      </div>
 
-    <p v-if="notice" role="status">{{ notice }}</p>
-    <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <p v-if="notice" class="notice" role="status">{{ notice }}</p>
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
 
-    <label for="username">Tên đăng nhập</label>
-    <input id="username" v-model="username" autocomplete="username" required />
+      <div class="field">
+        <label class="form-label" for="username">Tên đăng nhập</label>
+        <input
+          id="username"
+          v-model="username"
+          autocomplete="username"
+          placeholder="Nhập tên đăng nhập"
+          required
+        />
+      </div>
 
-    <label for="password">Mật khẩu</label>
-    <input
-      id="password"
-      v-model="password"
-      type="password"
-      :autocomplete="registering ? 'new-password' : 'current-password'"
-      required
-    />
+      <div class="field">
+        <label class="form-label" for="password">Mật khẩu</label>
+        <input
+          id="password"
+          v-model="password"
+          type="password"
+          :autocomplete="registering ? 'new-password' : 'current-password'"
+          placeholder="Nhập mật khẩu"
+          required
+        />
+      </div>
 
-    <button type="submit" :disabled="busy">
-      {{ busy ? 'Đang xử lý…' : registering ? 'Đăng ký' : 'Đăng nhập' }}
-    </button>
+      <div class="auth-actions">
+        <button type="submit" class="btn btn-primary" :disabled="busy">
+          {{ busy ? 'Đang xử lý…' : registering ? 'Đăng ký' : 'Đăng nhập' }}
+        </button>
 
-    <button type="button" :disabled="busy" @click="toggleMode">
-      {{ registering ? 'Quay lại đăng nhập' : 'Tạo tài khoản' }}
-    </button>
-  </form>
+        <button
+          type="button"
+          class="btn btn-secondary"
+          :disabled="busy"
+          @click="toggleMode"
+        >
+          {{ registering ? 'Quay lại đăng nhập' : 'Tạo tài khoản' }}
+        </button>
+      </div>
+    </form>
+  </section>
 </template>
