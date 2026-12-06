@@ -1,0 +1,8 @@
+.local/
+*.pem
+*.mv.db
+.idea/
+.vscode/
+target/
+node_modules/
+dist/
