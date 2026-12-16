@@ -3,6 +3,10 @@ import { isAuthenticated, logout } from './api.js'
 import AuthForm from './components/AuthForm.vue'
 import ProjectList from './components/ProjectList.vue'
 import StatusList from './components/StatusList.vue'
+import ComponentDemo from './components/demo/ComponentDemo.vue'
+
+const showComponentDemo =
+  import.meta.env.DEV && new URLSearchParams(window.location.search).get('demo') === 'true'
 </script>
 
 <template>
@@ -32,6 +36,8 @@ import StatusList from './components/StatusList.vue'
     </div>
 
     <AuthForm v-else />
+
+    <ComponentDemo v-if="showComponentDemo" />
   </main>
 </template>
 
